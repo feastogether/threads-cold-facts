@@ -1,0 +1,35 @@
+{
+  "facts": [
+    {
+      "id": "fact-001",
+      "text": "冷知識：章魚有三顆心臟，其中兩顆負責把血送到鰓，另一顆負責送到全身。",
+      "postedAt": null
+    },
+    {
+      "id": "fact-002",
+      "text": "冷知識：蜂蜜在低水分與高酸性的環境下不容易變質，考古學家曾在古墓中發現仍可食用的蜂蜜。",
+      "postedAt": null
+    },
+    {
+      "id": "fact-003",
+      "text": "冷知識：香蕉其實是漿果，但草莓在植物學分類上不是漿果。",
+      "postedAt": null
+    },
+    {
+      "id": "fact-004",
+      "text": "冷知識：地球上一天不是精準 24 小時，平均太陽日會因地球自轉與公轉細節而微幅變化。",
+      "postedAt": null
+    },
+    {
+      "id": "fact-005",
+      "text": "冷知識：烏鴉能記住人臉，也會把危險人物的樣貌傳遞給同伴。",
+      "postedAt": null
+    }
+  ],
+  "settings": {
+    "postTime": "09:00",
+    "timeZone": "Asia/Taipei",
+    "dryRun": true
+  },
+  "history": []
+}

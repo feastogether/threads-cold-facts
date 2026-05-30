@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Threads 冷知識排程</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="rail" aria-label="Threads style navigation">
+        <div class="thread-mark" aria-hidden="true">@</div>
+        <nav>
+          <span class="rail-dot active"></span>
+          <span class="rail-dot"></span>
+          <span class="rail-dot"></span>
+        </nav>
+      </aside>
+
+      <section class="feed">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Threads Auto Poster</p>
+            <h1>每日冷知識，準時上線。</h1>
+            <p class="hero-copy">GitHub Actions 每天喚醒一次，挑一則尚未發過的冷知識，透過 Threads Graph API 發出去。</p>
+          </div>
+          <button id="publishNow" class="pill-button primary">試發下一則</button>
+        </header>
+
+        <section class="stats-row" aria-label="status">
+          <article class="stat-card">
+            <span>下一次排程</span>
+            <strong id="nextRun">--</strong>
+          </article>
+          <article class="stat-card">
+            <span>待發</span>
+            <strong id="pendingCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>憑證</span>
+            <strong id="credentialState">--</strong>
+          </article>
+        </section>
+
+        <section class="composer-card">
+          <div class="avatar">知</div>
+          <form id="factForm" class="composer">
+            <textarea id="factText" maxlength="500" placeholder="冷知識：月球上也會發生地震，只是它們叫月震。" required></textarea>
+            <div class="composer-actions">
+              <span id="charCount">0 / 500</span>
+              <button type="submit" class="pill-button">加入佇列</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-strip">
+          <div>
+            <h2>排程設定</h2>
+            <p>本機模式可直接儲存；部署到 GitHub Pages 後，每日自動發文由 `.github/workflows/publish-daily.yml` 控制。</p>
+          </div>
+          <form id="settingsForm" class="settings-form">
+            <label>
+              時間
+              <input id="postTime" type="time" required>
+            </label>
+            <label>
+              時區
+              <input id="timeZone" type="text" value="Asia/Taipei" required>
+            </label>
+            <label class="switch">
+              <input id="dryRun" type="checkbox">
+              <span>測試</span>
+            </label>
+            <button type="submit" class="pill-button">儲存</button>
+          </form>
+        </section>
+
+        <section class="feed-section">
+          <div class="section-title">
+            <h2>發文佇列</h2>
+            <span>未發過的會優先送出</span>
+          </div>
+          <div id="factList" class="post-list"></div>
+        </section>
+
+        <section class="feed-section">
+          <div class="section-title">
+            <h2>最近紀錄</h2>
+            <span>成功、錯誤、略過都會保留</span>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

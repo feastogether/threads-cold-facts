@@ -1,0 +1,14 @@
+{
+  "name": "threads-cold-facts-poster",
+  "version": "1.0.0",
+  "description": "A small web app that posts one cold fact to Threads every day.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "publish:daily": "node scripts/publish-daily.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
