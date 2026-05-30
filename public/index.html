@@ -5,128 +5,124 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Threads Cold Facts</title>
     <meta name="description" content="每天自動分享到 Threads 的冷知識發文系統。">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
-    <main>
+    <main class="page">
+      <header class="site-header">
+        <a class="brand" href="https://github.com/feastogether/threads-cold-facts">
+          <span class="brand-mark">@</span>
+          <span>Threads Cold Facts</span>
+        </a>
+        <a class="header-link" href="https://github.com/feastogether/threads-cold-facts">GitHub</a>
+      </header>
+
       <section class="hero">
-        <nav class="nav" aria-label="Primary">
-          <a class="brand" href="https://github.com/feastogether/threads-cold-facts">
-            <span class="brand-mark">@</span>
-            <span>Threads Cold Facts</span>
-          </a>
-          <a class="nav-link" href="https://github.com/feastogether/threads-cold-facts">GitHub</a>
-        </nav>
-
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">Daily auto poster for Threads</p>
-            <h1>每天一則冷知識，自動發到 Threads。</h1>
-            <p class="lead">
-              這是一個用 GitHub Pages 展示、GitHub Actions 排程、Threads Graph API 發文的輕量自動化系統。
-              只要把冷知識放進佇列，系統就會每天固定時間挑一則發出去。
-            </p>
-            <div class="actions">
-              <a class="button primary" href="https://github.com/feastogether/threads-cold-facts/actions">查看排程</a>
-              <a class="button" href="https://github.com/feastogether/threads-cold-facts#readme">設定教學</a>
-            </div>
+        <div class="hero-text">
+          <p class="eyebrow">Daily auto poster for Threads</p>
+          <h1>每天一則冷知識，自動發到 Threads。</h1>
+          <p class="lead">
+            用 GitHub Pages 做介紹頁，用 GitHub Actions 每天排程，再透過 Threads Graph API 發文。
+            Token 留在 GitHub Secrets，不會出現在公開網頁。
+          </p>
+          <div class="actions">
+            <a class="button primary" href="https://github.com/feastogether/threads-cold-facts/actions">查看排程</a>
+            <a class="button" href="https://github.com/feastogether/threads-cold-facts#readme">設定教學</a>
           </div>
+        </div>
 
-          <div class="phone" aria-label="Threads preview">
-            <div class="phone-top">
-              <span></span>
-              <strong>Threads</strong>
-              <span></span>
-            </div>
-            <article class="thread-card featured">
-              <div class="avatar">知</div>
-              <div>
-                <div class="thread-head">
-                  <strong>coldfacts.daily</strong>
-                  <span>09:00</span>
-                </div>
-                <p>冷知識：香蕉其實是漿果，但草莓在植物學分類上不是漿果。</p>
-                <div class="thread-actions">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-              </div>
-            </article>
-            <article class="thread-card">
-              <div class="avatar alt">自</div>
-              <div>
-                <div class="thread-head">
-                  <strong>github-actions</strong>
-                  <span>daily</span>
-                </div>
-                <p>讀取下一則未發佈內容，建立 Threads container，完成 publish 後回寫紀錄。</p>
-              </div>
-            </article>
+        <div class="preview-card" aria-label="Threads preview">
+          <div class="preview-title">
+            <span></span>
+            <strong>Threads</strong>
+            <span></span>
           </div>
+          <article class="post">
+            <div class="avatar">知</div>
+            <div class="post-body">
+              <div class="post-meta">
+                <strong>coldfacts.daily</strong>
+                <span>09:00</span>
+              </div>
+              <p>冷知識：香蕉其實是漿果，但草莓在植物學分類上不是漿果。</p>
+              <div class="post-actions" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </article>
+          <article class="post">
+            <div class="avatar blue">自</div>
+            <div class="post-body">
+              <div class="post-meta">
+                <strong>github-actions</strong>
+                <span>daily</span>
+              </div>
+              <p>讀取下一則未發佈內容，建立 Threads container，完成 publish 後回寫紀錄。</p>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="section">
-        <div class="section-head">
+      <section class="panel">
+        <div class="panel-heading">
           <p class="eyebrow">How it works</p>
-          <h2>公開頁介紹，私密 token 留在 GitHub。</h2>
+          <h2>公開展示和自動發文分開處理。</h2>
         </div>
         <div class="steps">
           <article>
             <span>01</span>
             <h3>建立冷知識佇列</h3>
-            <p>冷知識內容存放在 repo 的 `data/store.json`，每則都有自己的發文狀態。</p>
+            <p>內容存放在 <code>data/store.json</code>，每則都有自己的發文狀態。</p>
           </article>
           <article>
             <span>02</span>
             <h3>每日排程觸發</h3>
-            <p>GitHub Actions 會在每天指定時間執行 `scripts/publish-daily.js`。</p>
+            <p>GitHub Actions 每天執行 <code>scripts/publish-daily.js</code>。</p>
           </article>
           <article>
             <span>03</span>
             <h3>發佈到 Threads</h3>
-            <p>腳本使用 Threads Graph API 建立文字貼文，再發佈到指定帳號。</p>
+            <p>腳本呼叫 Threads Graph API，成功後回寫發文紀錄。</p>
           </article>
         </div>
       </section>
 
-      <section class="section split">
+      <section class="panel split">
         <div>
-          <p class="eyebrow">Built for simple publishing</p>
-          <h2>不用伺服器，也能每天自動發文。</h2>
+          <p class="eyebrow">No server required</p>
+          <h2>不用自架伺服器，也能每天自動發文。</h2>
           <p>
-            GitHub Pages 只負責展示這個系統；真正會碰到 Threads token 的流程都在 GitHub Actions 裡。
-            這樣頁面可以公開，憑證仍然放在 Secrets，不會暴露給瀏覽器。
+            介紹頁可以公開，真正接觸 Threads token 的流程則只在 GitHub Actions 中執行。
           </p>
         </div>
         <div class="feature-list">
           <div>
             <strong>GitHub Pages</strong>
-            <span>靜態介紹頁，速度快、維護成本低。</span>
+            <span>負責展示介紹頁。</span>
           </div>
           <div>
             <strong>GitHub Actions</strong>
-            <span>每天自動執行，也可以手動 Run workflow。</span>
+            <span>每天自動執行，也可手動觸發。</span>
           </div>
           <div>
             <strong>Threads API</strong>
-            <span>透過官方 Graph API 發佈文字貼文。</span>
+            <span>透過官方 API 發佈文字貼文。</span>
           </div>
         </div>
       </section>
 
-      <section class="section setup">
-        <div class="section-head">
-          <p class="eyebrow">Setup</p>
-          <h2>只需要兩個 GitHub Secrets。</h2>
-        </div>
+      <section class="panel setup">
+        <p class="eyebrow">Setup</p>
+        <h2>設定兩個 GitHub Secrets 就能開始。</h2>
         <div class="secret-grid">
           <code>THREADS_USER_ID</code>
           <code>THREADS_ACCESS_TOKEN</code>
         </div>
         <p class="note">
-          Access token 需要 `threads_basic` 與 `threads_content_publish` 權限。想先測試，可以在 GitHub Variables 設定 `DRY_RUN=true`。
+          Access token 需要 <code>threads_basic</code> 與 <code>threads_content_publish</code> 權限。
+          想先測試，可以在 GitHub Variables 設定 <code>DRY_RUN=true</code>。
         </p>
       </section>
     </main>
