@@ -25,9 +25,11 @@ jobs:
 
       - name: Build static site
         run: |
-          mkdir -p _site/data
+          mkdir -p _site/data _site/public
           cp public/index.html _site/
           cp public/styles.css _site/
+          cp public/index.html _site/public/
+          cp public/styles.css _site/public/
           cp data/store.json _site/data/store.json
           touch _site/.nojekyll
 
